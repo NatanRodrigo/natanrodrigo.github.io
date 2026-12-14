@@ -432,11 +432,13 @@ export function iniciarCena(container) {
       noPalete.forEach(c => mundo.remove(c));
       noPalete = [];
     }
-    // esteira: indexa no comeco do ciclo
+    // esteira: indexa no comeco do ciclo. Depois do pick a fila fica parada uma posicao atras
+    // (o ponto de pick vazio) ate o proximo ciclo avancar a esteira.
     const u = f < 0.16 ? suave(f / 0.16) : 1;
+    const recuo = f >= 0.42 ? 1 : 1 - u;
     while (naEsteira.length < 5) naEsteira.push(novaCaixa(nCaixas++));
     naEsteira.forEach((c, k) => {
-      const slot = k + 1 - u;   // vem do slot k+1 para o slot k
+      const slot = k + recuo;
       c.position.set(PICK_X - slot * ESP, TOPO + 0.25, EST_Z);
       c.rotation.set(0, 0, 0);
       c.visible = slot < 4.6;
