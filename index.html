@@ -3,89 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Natan Rodrigo · Projetista Pleno</title>
-  <meta name="description" content="Portfólio de Natan Rodrigo, projetista pleno: projetos de automação e desenvolvimento de software.">
+  <title>Natan Rodrigo · Automação Industrial & Software</title>
+  <meta name="description" content="Portfólio de Natan Rodrigo, projetista pleno de automação industrial e desenvolvedor full-stack. Projetos do papel à operação.">
+  <meta name="theme-color" content="#070c18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
 </head>
 <body>
   <nav class="nav">
-    <a href="#home">HOME</a>
-    <a href="#servicos">SERVIÇOS</a>
-    <a href="#projetos">PROJETOS</a>
-    <a href="#sobre">SOBRE</a>
-    <a href="#contato">CONTATO</a>
+    <a class="marca" href="#home"><span class="ponto"></span>NATAN<b>.</b>RODRIGO</a>
+    <div class="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#fluxo">Como trabalho</a>
+      <a href="#projetos">Projetos</a>
+      <a class="cta" href="#contato">Contato</a>
+    </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO: celula de automacao em 3D -->
   <header id="home" class="hero">
-    <h1 class="hero-titulo" aria-label="Olá, sou o Natan">OLÁ, SOU O NATAN</h1>
-    <div class="palco">
-      <div class="balao" id="balao" aria-live="polite"></div>
-      <canvas id="heroi" class="pixel" title="Clique em mim!" aria-label="Personagem do Natan em pixel art"></canvas>
+    <div class="cena" id="cena" aria-hidden="true">
+      <span class="rotulo" data-alvo="clp"><i></i>CLP</span>
+      <span class="rotulo" data-alvo="robo"><i class="laranja"></i>ROBÔ R1</span>
+      <span class="rotulo" data-alvo="ihm"><i></i>IHM</span>
     </div>
-    <p class="hero-legenda">PROJETISTA PLENO.<br>PROJETOS DE AUTOMAÇÃO<br>DO PAPEL À OPERAÇÃO<br>+ SOFTWARE QUE RESOLVE.</p>
-    <button class="pilula falar" data-fala="hero">▶ OUVIR O NATAN</button>
-    <div class="rolar">ROLE PARA BAIXO</div>
+    <div class="hero-texto">
+      <p class="status"><span class="led"></span>SISTEMA ONLINE · SETE LAGOAS · MG</p>
+      <h1>Natan<br>Rodrigo</h1>
+      <p class="cargo">Projetista Pleno · Automação Industrial<br><span>&amp; Desenvolvimento de Software</span></p>
+      <p class="comentario">// do papel à operação: projetos, integração e código</p>
+      <div class="acoes">
+        <button class="btn primario falar" data-fala="hero"><span class="onda"><i></i><i></i><i></i><i></i></span>Ouvir o Natan</button>
+        <a class="btn fantasma" href="#projetos">Ver projetos →</a>
+      </div>
+      <ul class="tags">
+        <li class="t-laranja">Automação Industrial</li>
+        <li class="t-ciano">Full-Stack</li>
+        <li class="t-roxo">Python · Java · C# · React</li>
+      </ul>
+    </div>
+    <a class="rolar" href="#sobre" aria-label="Rolar para baixo"><span></span></a>
   </header>
 
-  <!-- SERVICOS -->
-  <section id="servicos" class="painel claro">
-    <div class="cab">
-      <h2 class="titulo-sec">SERVIÇOS</h2>
-      <button class="pilula escura falar" data-fala="servicos">▶ OUVIR</button>
-    </div>
-    <ol class="servicos">
-      <li class="revela"><span class="num">01</span><div><h3>PROJETOS DE AUTOMAÇÃO</h3><p>Cuido e executo projetos de automação do começo ao fim: levantamento, projeto, documentação e acompanhamento da execução.</p></div></li>
-      <li class="revela"><span class="num">02</span><div><h3>SISTEMAS FULL-STACK</h3><p>Aplicações web completas com Java/Spring, C#/.NET e React — do banco de dados à interface.</p></div></li>
-      <li class="revela"><span class="num">03</span><div><h3>ROBÔS E SCRIPTS</h3><p>Automações em Python para tirar o trabalho repetitivo das pessoas: e-mails, planilhas e rotinas.</p></div></li>
-      <li class="revela"><span class="num">04</span><div><h3>GESTÃO DE MANUTENÇÃO</h3><p>Ferramentas para sair do modo "apagar incêndio" e colocar a operação sob controle, como o Kaizen.</p></div></li>
-    </ol>
-  </section>
-
-  <!-- PROJETOS -->
-  <section id="projetos" class="painel escuro">
-    <div class="cab">
-      <h2 class="titulo-sec prata">PROJETOS</h2>
-      <button class="pilula falar" data-fala="projetos">▶ OUVIR</button>
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
-
   <!-- SOBRE -->
-  <section id="sobre" class="painel claro">
+  <section id="sobre" class="secao">
     <div class="cab">
-      <h2 class="titulo-sec">SOBRE MIM</h2>
-      <button class="pilula escura falar" data-fala="sobre">▶ OUVIR</button>
+      <p class="num">01 <span>/ sobre mim</span></p>
+      <button class="btn mini falar" data-fala="sobre"><span class="onda"><i></i><i></i><i></i><i></i></span>Ouvir</button>
     </div>
     <div class="sobre">
-      <p class="revela">Sou <strong>Natan Rodrigo Faria Vaz</strong>, de Curvelo, Minas Gerais. Hoje atuo como <strong>Projetista Pleno na Ambev</strong>, em Sete Lagoas, cuidando e executando projetos de automação.</p>
-      <p class="revela">Estudo Ciência da Computação no Centro Universitário Una e gosto de juntar os dois mundos: automação e software. Quando algo se repete, eu tento transformar em sistema.</p>
-      <div class="numeros revela">
-        <div><b>PLENO</b><span>Projetista</span></div>
-        <div><b>30+</b><span>Repositórios</span></div>
-        <div><b>6</b><span>Linguagens</span></div>
+      <div class="revela">
+        <h2>Faço a ponte entre o <em>chão de fábrica</em> e os <em>sistemas</em>.</h2>
+        <p>Sou <strong>Natan Rodrigo Faria Vaz</strong>, de Curvelo, MG. Atuo como <strong>Projetista Pleno na Ambev</strong>, em Sete Lagoas, cuidando e executando projetos de automação do começo ao fim.</p>
+        <p>Estudo Ciência da Computação na Una. Quando algo se repete, eu transformo em sistema.</p>
+        <div class="numeros">
+          <div><b>Pleno</b><span>Projetista</span></div>
+          <div><b>30+</b><span>Repositórios</span></div>
+          <div><b>6</b><span>Linguagens</span></div>
+        </div>
+      </div>
+      <div class="piramide revela" aria-label="Camadas da automação que eu integro">
+        <div class="camada" style="--n:0"><b>Negócio</b><span>ERP · dados · nuvem</span></div>
+        <div class="camada" style="--n:1"><b>Gestão</b><span>MES · indicadores</span></div>
+        <div class="camada" style="--n:2"><b>Supervisão</b><span>SCADA · IHM</span></div>
+        <div class="camada" style="--n:3"><b>Controle</b><span>CLP · intertravamentos</span></div>
+        <div class="camada" style="--n:4"><b>Campo</b><span>sensores · atuadores</span></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTATO -->
-  <section id="contato" class="contato">
-    <h2 class="titulo-sec prata">BORA<br>CONVERSAR?</h2>
-    <div class="botoes">
-      <a class="pilula" href="https://www.linkedin.com/in/natan-rodrigo-faria-vaz-4bbb711a8/" target="_blank" rel="noopener">LINKEDIN</a>
-      <a class="pilula contorno" href="https://github.com/NatanRodrigo" target="_blank" rel="noopener">GITHUB</a>
-      <button class="pilula contorno falar" data-fala="contato">▶ OUVIR</button>
+  <!-- FLUXO -->
+  <section id="fluxo" class="secao">
+    <div class="cab">
+      <p class="num">02 <span>/ como eu trabalho</span></p>
+      <button class="btn mini falar" data-fala="fluxo"><span class="onda"><i></i><i></i><i></i><i></i></span>Ouvir</button>
     </div>
-    <p class="rodape">© <span id="ano"></span> Natan Rodrigo · feito com pixel e café</p>
+    <h2 class="revela">Do papel à operação.</h2>
+    <ol class="fluxo">
+      <li class="revela" style="--i:0"><span>01</span><b>Levantamento</b><p>entender o processo</p></li>
+      <li class="revela" style="--i:1"><span>02</span><b>Projeto</b><p>especificar e desenhar</p></li>
+      <li class="revela" style="--i:2"><span>03</span><b>Execução</b><p>montar e integrar</p></li>
+      <li class="revela" style="--i:3"><span>04</span><b>Operação</b><p>colocar para rodar</p></li>
+      <li class="revela" style="--i:4"><span>05</span><b>Melhoria</b><p>dados + software</p></li>
+    </ol>
+    <div class="stack revela">
+      <span>Stack</span>
+      <ul>
+        <li>Python</li><li>Java</li><li>Spring</li><li>C#</li><li>.NET</li><li>JavaScript</li><li>TypeScript</li>
+        <li>React</li><li>Next.js</li><li>Node.js</li><li>PHP</li><li>Laravel</li><li>Unity</li><li>Git</li>
+      </ul>
+    </div>
   </section>
 
-  <!-- personagem flutuante (aparece quando o heroi sai da tela) -->
-  <div class="mini" id="mini">
-    <div class="balao mini-balao" id="miniBalao"></div>
-    <canvas id="miniCanvas" class="pixel" title="Clique em mim!"></canvas>
+  <!-- PROJETOS -->
+  <section id="projetos" class="secao">
+    <div class="cab">
+      <p class="num">03 <span>/ projetos em destaque</span></p>
+      <button class="btn mini falar" data-fala="projetos"><span class="onda"><i></i><i></i><i></i><i></i></span>Ouvir</button>
+    </div>
+    <h2 class="revela">Automação, sistemas e web.</h2>
+
+    <!-- vitrine do Kaizen: planta 3D ao vivo + video de apresentacao -->
+    <article class="vitrine revela" id="kaizen">
+      <div class="vitrine-info">
+        <p class="tag">SISTEMA · PCM · DESTAQUE</p>
+        <h3>Kaizen — Gestão de Manutenção</h3>
+        <p>Tira a manutenção do modo "apagar incêndio". A planta da fábrica vira um mapa 3D ao vivo: técnicos rastreados por pulseira, ordem de serviço que avança sozinha quando o técnico chega na máquina e indicadores sem apontamento manual.</p>
+        <ul class="vitrine-lista">
+          <li><b>Planta 3D</b> 7 andares, 36 silos e 91 equipamentos</li>
+          <li><b>Despacho</b> OS vai para o técnico livre mais perto</li>
+          <li><b>Geofence</b> etapa muda ao entrar no raio da máquina</li>
+          <li><b>MTTR</b> tempos saem do rastreamento</li>
+        </ul>
+        <p class="tec">Spring Boot · React · Three.js</p>
+        <div class="acoes">
+          <a class="btn primario" href="kaizen/mapa/?demo=apresentacao" target="_blank" rel="noopener">Abrir o sistema ↗</a>
+          <a class="btn fantasma" href="https://github.com/NatanRodrigo/Kaizen-Gestao-de-Manutencao-Alta-Performance" target="_blank" rel="noopener">Código</a>
+        </div>
+      </div>
+      <div class="monitor">
+        <div class="monitor-barra">
+          <span class="bolinhas"><i></i><i></i><i></i></span>
+          <div class="abas" role="tablist">
+            <button role="tab" class="aba on" data-aba="planta" aria-selected="true">Planta 3D ao vivo</button>
+            <button role="tab" class="aba" data-aba="video" aria-selected="false" hidden>Vídeo de apresentação</button>
+          </div>
+          <span class="selo">● SIMULADO</span>
+        </div>
+        <div class="monitor-tela">
+          <div class="painel-aba on" data-painel="planta">
+            <iframe id="kaizenMapa" title="Kaizen: planta 3D ao vivo (demonstração interativa)" loading="lazy" data-src="kaizen/mapa/?demo=apresentacao&amp;tv=1"></iframe>
+            <button class="capa" id="kaizenCapa"><span>Clique para explorar a planta<i class="longo"> · arraste para mover, role para zoom</i></span></button>
+          </div>
+          <div class="painel-aba" data-painel="video">
+            <video id="kaizenVideo" controls playsinline preload="none" data-src="midia/kaizen-apresentacao.mp4"></video>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="secao contato">
+    <p class="num">04 <span>/ contato</span></p>
+    <h2 class="revela">Bora tirar o seu<br>projeto do <em>papel</em>?</h2>
+    <div class="acoes revela">
+      <a class="btn primario" href="https://www.linkedin.com/in/natan-rodrigo-faria-vaz-4bbb711a8/" target="_blank" rel="noopener">Conectar no LinkedIn</a>
+      <a class="btn fantasma" href="https://github.com/NatanRodrigo" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn fantasma falar" data-fala="contato"><span class="onda"><i></i><i></i><i></i><i></i></span>Ouvir</button>
+    </div>
+    <footer class="rodape">© <span id="ano"></span> Natan Rodrigo · voz gerada com ElevenLabs · cena em Three.js</footer>
+  </section>
+
+  <!-- painel de voz: legenda + onda enquanto o Natan fala -->
+  <div class="voz" id="voz" role="status" aria-live="polite">
+    <canvas id="vozOnda" width="96" height="32"></canvas>
+    <p id="vozTexto"></p>
+    <button id="vozParar" aria-label="Parar a fala">✕</button>
   </div>
 
   <script type="module" src="app.js"></script>

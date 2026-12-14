@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Kaizen">
+  <rect width="40" height="40" rx="10" fill="#1D4ED8"/>
+  <!-- haste do K -->
+  <rect x="10" y="9" width="5" height="22" rx="1.2" fill="#FFFFFF"/>
+  <!-- braço superior: degraus subindo (melhoria contínua) -->
+  <path d="M17 22.5V18h4.5v-4.5H26V9h5v5.2l-12.6 9.8Z" fill="#FFFFFF"/>
+  <!-- perna inferior -->
+  <path d="M20.6 21.2 24.4 18.3 31.5 31h-5.6Z" fill="#FFFFFF" fill-opacity=".72"/>
+</svg>
